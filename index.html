@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Везденецкая Наталья — СИТИЛАБ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #1b3a6b;
+      --blue:   #0d7ec4;
+      --sky:    #e8f4fb;
+      --white:  #ffffff;
+      --text:   #1a2b3c;
+      --muted:  #6b8299;
+      --border: #d0e4f0;
+      --radius: 16px;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--sky);
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px 40px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(27,58,107,0.13);
+    }
+
+    .card-header {
+      background: var(--navy);
+      padding: 32px 28px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-header::after {
+      content: '';
+      position: absolute;
+      right: -40px; top: -40px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: rgba(13,126,196,0.18);
+      pointer-events: none;
+    }
+    .card-header::before {
+      content: '';
+      position: absolute;
+      right: 30px; bottom: -50px;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: rgba(13,126,196,0.10);
+      pointer-events: none;
+    }
+
+    .logo-wrap { margin-bottom: 22px; }
+    .logo-wrap img {
+      height: 32px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      opacity: 0.95;
+    }
+    .logo-text {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      display: none;
+    }
+
+    .name {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.25;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+    .position {
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.72);
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+      position: relative;
+      z-index: 1;
+    }
+    .city-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 14px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 4px 12px 4px 8px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.85);
+      position: relative;
+      z-index: 1;
+    }
+    .city-badge svg { width: 13px; height: 13px; opacity: 0.8; }
+
+    .accent-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--blue) 0%, #5bc4f5 100%);
+    }
+
+    .contacts { padding: 24px 28px 8px; }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      transition: color 0.15s;
+    }
+    .contact-item:last-child { border-bottom: none; }
+    .contact-item:hover { color: var(--blue); }
+    .ci-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: var(--sky);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .ci-icon svg { width: 18px; height: 18px; }
+    .ci-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 1px;
+    }
+    .ci-value {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .buttons {
+      padding: 20px 28px 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 10px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+      transition: filter 0.15s, transform 0.1s;
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
+      border: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn:active { transform: scale(0.97); filter: brightness(0.92); }
+    .btn svg { width: 20px; height: 20px; flex-shrink: 0; pointer-events: none; }
+
+    .btn-tg    { background: #2aabee; }
+    .btn-wa    { background: #25d366; }
+    .btn-max   { background: linear-gradient(135deg, #1D4ED8 0%, #5B21B6 55%, #E11D84 100%); }
+    .btn-email { background: var(--navy); }
+    .btn-save  {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #0d7ec4 0%, #1b3a6b 100%);
+      font-size: 15px;
+      padding: 16px;
+    }
+    .btn-kp    {
+      grid-column: 1 / -1;
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      font-size: 15px;
+      padding: 14px;
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border);
+      padding: 14px 28px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .card-footer a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="card-header">
+    <div class="logo-wrap">
+      <img
+        src="https://citilab.ru/local/templates/main/img/logo.png"
+        alt="СИТИЛАБ"
+        onerror="this.style.display='none'; document.querySelector('.logo-text').style.display='block';"
+      />
+      <span class="logo-text">СИТИЛАБ</span>
+    </div>
+    <div class="name">Везденецкая Наталья Рамильевна</div>
+    <div class="position">Руководитель отдела по франчайзингу</div>
+    <div class="city-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+        <circle cx="12" cy="9" r="2.5"/>
+      </svg>
+      Казань
+    </div>
+  </div>
+
+  <div class="accent-bar"></div>
+
+  <div class="contacts">
+    <a href="tel:+79872286338" class="contact-item">
+      <div class="ci-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0d7ec4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="ci-label">Телефон</div>
+        <div class="ci-value">+7 (987) 228-63-38</div>
+      </div>
+    </a>
+
+    <a href="mailto:natalya.vezdenetskaya@citilab.ru" class="contact-item">
+      <div class="ci-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0d7ec4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+      </div>
+      <div>
+        <div class="ci-label">E-mail</div>
+        <div class="ci-value">natalya.vezdenetskaya@citilab.ru</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="buttons">
+
+    <a href="tg://resolve?domain=VezdeNaty" class="btn btn-tg">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.829.941z"/>
+      </svg>
+      Telegram
+    </a>
+
+    <a href="whatsapp://send?phone=79872286338" class="btn btn-wa">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.334.101 11.893c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652c1.746.943 3.71 1.444 5.71 1.447h.006c6.585 0 11.946-5.336 11.949-11.896.002-3.176-1.24-6.165-3.48-8.45zm-8.475 18.3h-.005c-1.774 0-3.513-.477-5.031-1.38l-.361-.214-3.741.976.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.892-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.888 9.884zm5.43-7.403c-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.148-.669.148-.198.296-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.019-.458.13-.606.134-.133.297-.347.446-.521.15-.172.2-.296.3-.495.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      </svg>
+      WhatsApp
+    </a>
+
+    <a href="https://max.ru/u/f9LHodD0cOJrPXxKwy7CPbUp844nwCwNrKbIuLzkr-we-v31BPbaDiH1ync" class="btn btn-max">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="white">
+        <path d="M260,118 c-92,0 -156,58 -156,138 c0,35 12,65 32,86 c-1,9 -6,31 -16,42 c-1,1 -1,2 -1,3 c0,2 2,4 4,4 c1,0 12,-2 26,-8 c20,9 43,13 65,13 C352,396 416,338 416,256 C416,176 352,118 260,118 Z"/>
+        <path d="M267,188 c-47,0 -78,28 -78,68 c0,40 31,68 78,68 c47,0 78,-28 78,-68 C345,216 314,188 267,188 Z" fill="rgba(255,255,255,0.35)"/>
+      </svg>
+      MAX
+    </a>
+
+    <a href="mailto:natalya.vezdenetskaya@citilab.ru" class="btn btn-email">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+        <polyline points="22,6 12,13 2,6"/>
+      </svg>
+      E-mail
+    </a>
+
+    <!-- Кнопка "Добавить в контакты" — скачивает vCard -->
+    <button class="btn btn-save" onclick="saveContact()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <line x1="19" y1="8" x2="19" y2="14"/>
+        <line x1="22" y1="11" x2="16" y2="11"/>
+      </svg>
+      Добавить в контакты
+    </button>
+
+    <a href="https://drive.google.com/file/d/1D2aN8akU9v1qQqiLwgTEollxpC6XZfeS/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-kp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+        <polyline points="14,2 14,8 20,8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+        <polyline points="10,9 9,9 8,9"/>
+      </svg>
+      Коммерческое предложение
+    </a>
+
+  </div>
+
+  <div class="card-footer">
+    <a href="https://citilab.ru" target="_blank" rel="noopener">citilab.ru</a>
+    &nbsp;·&nbsp; Ассоциация независимых лабораторий
+  </div>
+
+</div>
+
+<script>
+function saveContact() {
+  var vcard =
+    "BEGIN:VCARD\r\n" +
+    "VERSION:3.0\r\n" +
+    "N:Везденецкая;Наталья;Рамильевна;;\r\n" +
+    "FN:Везденецкая Наталья Рамильевна\r\n" +
+    "ORG:СИТИЛАБ\r\n" +
+    "TITLE:Руководитель отдела по франчайзингу\r\n" +
+    "TEL;TYPE=CELL:+79872286338\r\n" +
+    "EMAIL:natalya.vezdenetskaya@citilab.ru\r\n" +
+    "URL:https://vezde-naty-citylab.netlify.app/\r\n" +
+    "ADR;TYPE=WORK:;;Казань;;;;\r\n" +
+    "END:VCARD";
+
+  var blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+  var url  = URL.createObjectURL(blob);
+  var a    = document.createElement("a");
+  a.href     = url;
+  a.download = "Vezdeneckaya_Natalya.vcf";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>
